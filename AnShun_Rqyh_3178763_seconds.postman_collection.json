@@ -1,0 +1,84 @@
+{
+  "info": {
+    "_postman_id": "283cae78-5774-411b-a61b-8c3fe76ba562",
+    "name": "AnShun first gas user - seconds timestamp",
+    "description": "Single request for ProID 3178763. This user was already submitted successfully by Postman; do not resend unless intentionally testing duplicates.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "rqyh_3178763",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const secret = String(pm.environment.get('AnShunAppSecret') || '').trim();",
+              "if (!secret) throw new Error('Set Postman environment variable AnShunAppSecret');",
+              "const timestamp = Math.floor(Date.now() / 1000).toString();",
+              "const raw = `AppId=cz_as_yh_device&AppSecret=${secret}&Version=v1.0&Timestamp=${timestamp}`;",
+              "const CryptoJS = require('crypto-js');",
+              "pm.variables.set('Timestamp', timestamp);",
+              "pm.variables.set('Sign', CryptoJS.MD5(raw).toString(CryptoJS.enc.Hex));",
+              "const beijing = new Date(Date.now() + 8 * 60 * 60 * 1000);",
+              "pm.variables.set('Tbsj', beijing.toISOString().slice(0, 19).replace('T', ' '));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Version",
+            "value": "v1.0"
+          },
+          {
+            "key": "Timestamp",
+            "value": "{{Timestamp}}"
+          },
+          {
+            "key": "AppId",
+            "value": "cz_as_yh_device"
+          },
+          {
+            "key": "Sign",
+            "value": "{{Sign}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"xzqhdm\": \"320481\",\n  \"ssqy\": \"rq_as\",\n  \"yhlx\": 2,\n  \"fjmyhlx\": 1,\n  \"yhxx\": \"溧阳市天目湖镇钱府鱼府\",\n  \"xxdz\": \"江苏省常州市溧阳市天目路170号六个木子零食\",\n  \"qyrq\": \"2024-04-01\",\n  \"qyzl\": 1,\n  \"yhqpzl\": null,\n  \"yhqcps\": null,\n  \"yqgm\": null,\n  \"gqdw\": \"溧阳安顺\",\n  \"sfzdyqcs\": 0,\n  \"bjq\": 2,\n  \"sfyqdzz\": 1,\n  \"jmyhs\": null,\n  \"bz\": null,\n  \"yskzjbz\": \"shiny-3178763\",\n  \"sjtbzt\": \"I\",\n  \"tbsj\": \"{{Tbsj}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://58.216.242.6:6001/data-governance/open/data/v1/rqyh",
+          "protocol": "https",
+          "host": [
+            "58",
+            "216",
+            "242",
+            "6"
+          ],
+          "port": "6001",
+          "path": [
+            "data-governance",
+            "open",
+            "data",
+            "v1",
+            "rqyh"
+          ]
+        }
+      }
+    }
+  ]
+}
